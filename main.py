@@ -26,6 +26,8 @@ def clock_in():
     shutil.copyfile(PICTURE, filed)
     if filed.read_bytes() != payload:
         raise RuntimeError("the filed picture differs from scene.jpg")
+    if payload[6:10] != b"JFIF":
+        raise ValueError("scene.jpg lacks a JFIF header")
     return filed, len(payload)
 
 
